@@ -1,0 +1,133 @@
+GUIDE POUR UNE FUTURE INTÉGRATION FIREBASE
+Borz Bat 06 — site statique hébergé sur GitHub Pages
+
+OBJECTIF
+
+Conserver GitHub Pages pour publier le site, et utiliser Firebase pour
+consulter et administrer le catalogue en ligne. L'intégration décrite
+ci-dessous n'est pas encore réalisée : aujourd'hui, le site lit catalogue.js.
+
+1. PRÉPARER LE PROJET
+
+- Créer un projet dans https://console.firebase.google.com/.
+- Enregistrer une application Web dans les paramètres du projet.
+- Créer une base Cloud Firestore et activer Firebase Authentication.
+- Dans Authentication, activer le mode de connexion choisi, par exemple
+  e-mail et mot de passe, puis créer le compte administrateur.
+- Relever l'UID du compte administrateur dans Authentication. Utiliser un mot
+  de passe fort, unique, et protéger également le compte Google propriétaire.
+- Ajouter dans les domaines autorisés d'Authentication le domaine du site
+  GitHub Pages, par exemple mon-compte.github.io, sans https:// ni chemin.
+- Si nécessaire, préparer Cloud Storage pour les photos. Vérifier les quotas,
+  les conditions de facturation et les frais éventuels de chaque service.
+
+2. ORGANISER LES DONNÉES DU CATALOGUE
+
+Créer une collection Firestore nommée catalogue, avec un document par
+catégorie. Utiliser les identifiants existants comme ID des documents
+(mini-pelles, pelles, etc.) pour conserver les liens de materiel.html?id=...
+
+Exemple de document catalogue/mini-pelles :
+
+  nom : "Mini-pelles"
+  description : "Compactes et maniables pour les travaux de précision."
+  image : adresse de l'image
+  imageAlt : description de l'image
+  ordre : 1
+  tarifs : liste de données contenant, pour chaque tarif :
+    nom : "1 T / 1,5 T"
+    jour : 72
+    mois : 1250
+
+Les prix sont des nombres en euros ; null signifie « Sur devis ». Renseigner
+ordre pour toutes les catégories et l'utiliser pour conserver l'ordre des
+cartes. Copier toutes les catégories et tous les tarifs depuis catalogue.js,
+puis les comparer au document tarifaire avant publication. Le champ image
+peut contenir une adresse existante ou celle d'une photo hébergée. Conserver
+les crédits et licences des images affichées.
+
+3. PROTÉGER FIRESTORE
+
+Publier des règles adaptées AVANT d'ajouter des données ou de connecter le
+site. Exemple pour un seul administrateur, à remplacer par son véritable UID :
+
+  rules_version = '2';
+  service cloud.firestore {
+    match /databases/{database}/documents {
+      match /catalogue/{id} {
+        allow read: if true;
+        allow write: if request.auth != null
+                     && request.auth.uid == "UID_ADMIN";
+      }
+    }
+  }
+
+Ces règles rendent tous les documents de catalogue publics et n'autorisent
+l'écriture qu'à ce compte. Les autres chemins ne sont pas autorisés par cet
+exemple. Ne jamais placer de données privées, mots de passe ou jetons dans
+cette collection. L'UID identifie le compte ; ce n'est pas son mot de passe.
+L'interface seule ne constitue pas une protection : les règles Firebase
+doivent toujours vérifier les droits, même si les boutons sont masqués.
+
+Tester les règles avant mise en production avec les outils de test Firebase :
+lecture publique autorisée ; écriture anonyme refusée ; écriture d'un autre
+compte refusée ; écriture administrateur autorisée ; autres chemins refusés.
+Adapter et retester les règles si la structure ou les administrateurs changent.
+
+4. CONNECTER LE SITE
+
+- Ajouter le SDK Web Firebase au site et initialiser l'application avec la
+  configuration Web fournie par Firebase. Choisir une intégration compatible
+  avec le déploiement statique GitHub Pages.
+- Adapter script.js pour charger les catégories depuis Firestore, trier par
+  ordre, puis alimenter les cartes et la page de détails avec les mêmes
+  données. Préserver les identifiants et les tarifs « Sur devis ».
+- Prévoir un message clair en cas d'erreur ou de catégorie introuvable ; ne
+  pas afficher silencieusement des prix anciens comme s'ils étaient à jour.
+- Créer une page d'administration permettant la connexion et la modification
+  des catégories, images et tarifs. Signaler les erreurs d'enregistrement et
+  permettre la déconnexion.
+- Traiter les textes du catalogue comme du texte, pas comme du HTML à
+  exécuter. Vérifier aussi les URL d'images et la saisie des prix.
+- Tester avec un serveur local puis sur GitHub Pages : lecture, connexion,
+  modification, rechargement, déconnexion et affichage mobile. Vérifier les
+  chemins sur l'URL réelle du dépôt et le bon fonctionnement des pages de
+  détail après migration.
+
+5. PHOTOS ET CLOUD STORAGE
+
+Si les photos sont transférées vers Cloud Storage, créer des règles distinctes
+pour ce service : autoriser uniquement l'accès public aux images destinées au
+site et réserver les ajouts, modifications et suppressions à l'administrateur.
+Limiter les types de fichiers et leur taille, puis tester les accès autorisés
+et refusés. Ne pas utiliser ce dossier pour des documents confidentiels.
+
+Certaines URL de téléchargement Storage contiennent un jeton donnant accès
+au fichier à toute personne qui possède l'URL. Ne pas les utiliser pour
+protéger des fichiers privés ; en cas de fuite, révoquer le jeton concerné
+selon la procédure Firebase. Les images du catalogue restent publiques.
+
+6. SECRETS ET PUBLICATION
+
+- La configuration Web Firebase, y compris sa clé API, est visible par les
+  visiteurs. Elle sert à identifier le projet et ne remplace jamais les
+  règles de sécurité. Restreindre la clé lorsque cela convient, sans considérer
+  cette restriction comme une autorisation d'accès.
+- Ne jamais publier de mot de passe, clé privée de compte de service, jeton
+  d'accès ou fichier de credentials dans GitHub ou le code du navigateur.
+  Ne pas copier manuellement les jetons de connexion dans le catalogue.
+- Les secrets GitHub Actions sont destinés aux traitements côté exécution :
+  une valeur intégrée au JavaScript livré au navigateur devient publique.
+- Après les tests, publier le code sur la branche utilisée par GitHub Pages.
+  Seules les données publiques du catalogue doivent être consultables.
+- Surveiller les usages et les frais, et vérifier régulièrement les règles,
+  les comptes administrateurs et les dépendances.
+
+DOCUMENTATION OFFICIELLE
+
+Firebase Web : https://firebase.google.com/docs/web/setup
+Règles Firestore : https://firebase.google.com/docs/firestore/security/get-started
+Tests des règles : https://firebase.google.com/docs/rules/unit-tests
+Authentication : https://firebase.google.com/docs/auth/web/start
+Règles Cloud Storage : https://firebase.google.com/docs/storage/security
+GitHub Pages : https://docs.github.com/pages

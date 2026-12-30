@@ -1,0 +1,29 @@
+# Borz Bat 06
+
+> Location de matériel BTP sur la Côte d’Azur, en France, pour les particuliers et les professionnels.
+
+Borz Bat 06 propose des engins et accessoires de chantier. Les tarifs à la
+journée et au mois figurent dans les pages du catalogue ; certains matériels
+et accessoires sont proposés sur devis. Les disponibilités et conditions sont
+à confirmer auprès de l’entreprise.
+
+## Catalogue
+
+- [Accueil et présentation](index.html)
+- [Mini-pelles et tarifs](materiel.html?id=mini-pelles)
+- [Pelles sur chenilles et sur pneus](materiel.html?id=pelles)
+- [Chariots télescopiques](materiel.html?id=chariots-telescopiques)
+- [Dumpers](materiel.html?id=dumpers)
+- [Brise-roches](materiel.html?id=brise-roches)
+- [Accessoires pour pelles](materiel.html?id=accessoires)
+- [Rouleaux compacteurs](materiel.html?id=rouleaux-compacteurs)
+- [Chargeuses](materiel.html?id=chargeuses)
+- [Autres matériels sur demande](materiel.html?id=autres-materiels)
+
+Les pages de détail nécessitent JavaScript pour afficher les tarifs.
+
+## Contact
+
+- Téléphone : +33 6 22 00 47 09
+- E-mail : borz.bat.06@gmail.com
+- [Contacter Borz Bat 06](index.html#contact)

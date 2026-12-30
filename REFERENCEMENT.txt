@@ -1,0 +1,92 @@
+RÉFÉRENCEMENT DU SITE BORZ BAT 06
+
+Le site comporte des titres, descriptions et données structurées décrivant la
+location de matériel BTP sur la Côte d'Azur pour les particuliers et les
+professionnels. La page d'accueil contient aussi des liens vers les catégories.
+Ces éléments facilitent la découverte du site mais ne garantissent ni son
+indexation ni une position particulière dans les résultats de recherche.
+
+RECHERCHE PAR LES ASSISTANTS IA
+
+llms.txt est un résumé commun du site, avec des liens vers le catalogue.
+Il n'existe pas de fichier llms.txt distinct et reconnu pour chaque IA.
+ChatGPT, Gemini, Copilot, Claude et Perplexity sont des exemples de services
+de recherche ; leur utilisation éventuelle de ce fichier varie et sa présence
+ne garantit ni lecture, ni indexation, ni citation.
+
+PARTAGE SUR LES RÉSEAUX SOCIAUX
+
+Les balises Open Graph dans index.html et materiel.html indiquent un titre,
+une description et une photo pour l'aperçu des liens partagés. La photo
+illustrative provient de Wikimedia Commons et est actuellement chargée
+depuis Internet. Pour la remplacer, utiliser une image accessible publiquement
+par une URL HTTPS absolue et vérifier ses droits d'utilisation.
+
+Les catégories utilisent toutes la même page materiel.html et ont donc un
+aperçu générique commun pour les services qui ne lisent pas le JavaScript.
+Des aperçus propres à chaque catégorie nécessiteraient des pages HTML
+distinctes ou une génération côté serveur.
+
+Après publication, ajouter l'adresse publique définitive de chaque page dans
+sa balise og:url, puis tester le partage avec les outils de prévisualisation
+des plateformes. Les plateformes peuvent conserver un ancien aperçu en cache.
+
+La règle générale de robots.txt autorise actuellement les robots, y compris
+les robots de recherche et ceux pouvant servir à l'entraînement. Les
+autorisations d'entraînement et de recherche peuvent être différentes selon
+les fournisseurs ; ne pas les modifier sans décider de la politique voulue.
+Les règles ne sont efficaces que si robots.txt est publié à la racine du
+domaine, comme indiqué ci-dessous. Après publication, vérifier également que
+llms.txt est accessible : certains agents peuvent le chercher à la racine du
+domaine, même si le site GitHub Pages se trouve dans un sous-dossier.
+
+APRÈS PUBLICATION
+
+1. Relever l'adresse publique définitive du site et vérifier que chaque page
+   est accessible sans connexion. Conserver cette adresse de manière stable.
+2. Créer un sitemap.xml avec des URL absolues utilisant cette adresse. Inclure
+   l'accueil et les URL de catégories réellement publiées, par exemple :
+   https://ADRESSE-DU-SITE/materiel.html?id=mini-pelles
+   Remplacer l'exemple par la véritable adresse, y compris le chemin du dépôt
+   GitHub Pages s'il existe. Ne pas publier d'adresse fictive dans le sitemap.
+3. Vérifier la propriété du site dans Google Search Console et soumettre
+   l'adresse complète du sitemap. Utiliser l'inspection d'URL pour contrôler
+   les pages importantes. Pour Bing, utiliser Bing Webmaster Tools.
+4. robots.txt autorise l'exploration, mais il n'influence pas directement le
+   classement et n'est pas obligatoire. Les moteurs le lisent uniquement à
+   la racine du domaine : https://exemple.fr/robots.txt. Sur un site GitHub
+   Pages publié dans un sous-dossier (nom.github.io/depot/), le fichier du
+   dépôt se trouvera dans ce sous-dossier et ne sera pas le robots.txt du
+   domaine. Ne pas créer de dépôt ou modifier un autre site sans vérifier
+   qui contrôle la racine. Un sitemap peut être soumis directement à Search
+   Console même sans référence dans robots.txt.
+5. Créer ou revendiquer la fiche Google Business Profile de l'entreprise et
+   renseigner uniquement les coordonnées, horaires et zones réellement
+   desservis. Garder ces informations cohérentes avec celles du site.
+
+ENTRETIEN
+
+- Garder à jour les machines, tarifs, descriptions et coordonnées. Si une
+  catégorie change, actualiser aussi llms.txt, les liens de secours dans
+  index.html et, après sa création, le sitemap.
+- Les pages de détail utilisent JavaScript. Vérifier leur rendu avec les
+  outils des moteurs de recherche : leur prise en charge de JavaScript peut
+  varier. Si nécessaire, envisager de générer des pages HTML statiques pour
+  chaque catégorie.
+- Mettre à jour les données structurées de index.html si le nom ou les
+  coordonnées changent. Ne pas inventer d'adresse, de ville ou d'avis.
+- Rédiger des descriptions utiles et naturelles. La balise meta keywords
+  n'améliore pas le classement Google ; répéter artificiellement des mots-clés
+  ne garantit aucune visibilité.
+- Vérifier les droits et crédits des photos utilisées sur le site.
+
+Documentation :
+https://developers.google.com/search/docs/fundamentals/seo-starter-guide?hl=fr
+https://developers.google.com/search/docs/crawling-indexing/sitemaps/overview?hl=fr
+https://search.google.com/search-console/
+https://www.bing.com/webmasters/
+https://llmstxt.org/
+https://developers.openai.com/api/docs/bots
+https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler
+https://docs.perplexity.ai/docs/resources/perplexity-crawlers
+https://developers.google.com/search/docs/fundamentals/ai-optimization-guide
